@@ -1,7 +1,9 @@
 import { CourseCatalog } from "@/components/course-catalog";
 import { LearningPath } from "@/components/learning-path";
+import { PortfolioTrails } from "@/components/portfolio-trails";
 import { SiteHeader } from "@/components/site-header";
 import { RED_TEAM_PATH } from "@/data/courses";
+import { StudyMaterials } from "@/components/study-materials";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Download, ListOrdered } from "lucide-react";
@@ -34,12 +36,11 @@ export default function Home() {
             Trilha Junior
           </p>
           <h1 className="mt-5 max-w-2xl text-2xl font-medium leading-snug text-teal-50/95 sm:text-3xl md:text-4xl">
-            Os melhores cursos para entrar como dev junior — e construir chatbots
-            com IA.
+            Junior, Go, DevOps e DevSecOps — em linguagem fácil.
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-teal-100/75 sm:text-lg">
-            Seleção focada em linguagens com alta empregabilidade, fundamentos
-            sólidos e uma rota prática até o seu primeiro chatbot de portfólio.
+            Cursos, trilhas de portfólio no GitHub e os PDFs do estudo de caso
+            Task Manager (Docker, CI/CD, Bandit, ZAP, Prometheus).
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -84,12 +85,14 @@ export default function Home() {
           description="Todos os cursos são de 2025 em diante e incluem IA. Pratique apenas em labs, CTFs ou com autorização por escrito do dono do sistema."
           steps={RED_TEAM_PATH}
         />
+        <StudyMaterials />
         <CourseCatalog />
+        <PortfolioTrails />
 
         <footer className="border-t border-slate-200/80 px-4 py-10 text-center text-sm text-slate-500 sm:px-6">
           <p>
-            Trilha Junior · curadoria para carreira junior e chatbots · materiais
-            gratuitos quando disponíveis.
+            Trilha Junior · Go, DevOps, DevSecOps e portfólios GitHub · PDFs do
+            estudo de caso inclusos.
           </p>
           <p className="mt-2">
             <a

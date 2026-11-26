@@ -13,8 +13,8 @@ type LearningPathProps = {
 export function LearningPath({
   id = "trilha",
   eyebrow = "Rota recomendada",
-  title = "Cinco passos até o primeiro chatbot no portfólio",
-  description = "Siga nesta ordem se você está começando do zero. Cada passo fecha um gap típico de vagas junior.",
+  title = "Rota fácil até DevOps, DevSecOps e portfólio",
+  description = "Ordem sugerida em linguagem simples: do básico ao pipeline com segurança, usando também Go e o estudo de caso Task Manager.",
   steps = LEARNING_PATH,
 }: LearningPathProps) {
   return (
@@ -32,7 +32,7 @@ export function LearningPath({
         <p className="mt-2 text-slate-600">{description}</p>
       </div>
 
-      <ol className="grid gap-4 md:grid-cols-5">
+      <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {steps.map((step, i) => (
           <li
             key={step.step}

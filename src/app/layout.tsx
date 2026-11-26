@@ -13,9 +13,9 @@ const syne = Syne({
 });
 
 export const metadata: Metadata = {
-  title: "Trilha Junior — Cursos para Dev Junior, IA e Chatbots",
+  title: "Trilha Junior — Go, DevOps, DevSecOps e Portfólio",
   description:
-    "Seleção curada dos melhores cursos de linguagens com alta empregabilidade, IA e desenvolvimento de chatbots, com links de acesso e download.",
+    "Cursos em linguagem fácil: Go, DevOps, DevSecOps, fullstack e IA, com PDFs do estudo de caso Task Manager e trilhas de portfólio no GitHub.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

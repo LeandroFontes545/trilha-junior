@@ -26,6 +26,8 @@ const FILTERS: { value: Filter; label: string }[] = [
   { value: "todos", label: "Todos" },
   { value: "fundamentos", label: "Fundamentos" },
   { value: "linguagens", label: "Linguagens" },
+  { value: "fullstack", label: "Fullstack" },
+  { value: "devops", label: "DevOps" },
   { value: "ia", label: "IA" },
   { value: "chatbots", label: "Chatbots" },
   { value: "redteam", label: "Red Team" },
