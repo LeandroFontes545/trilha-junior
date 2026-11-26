@@ -443,6 +443,62 @@ export const PORTFOLIO_TRAILS: PortfolioTrail[] = [
     ],
   },
   {
+    id: "apis",
+    stack: "APIs (REST / SOAP / Webhooks)",
+    title: "Mini hub de integrações",
+    goal: "Mostrar REST no dia a dia, um endpoint SOAP simples (ou mock) e um receptor de Webhooks — o trio que aparece em vagas de integração.",
+    weeks: "2–3 semanas",
+    githubRepoName: "portfolio-apis-rest-soap-webhooks",
+    whyRecruitersCare:
+      "Quem entende REST + Webhooks resolve a maioria das integrações. SOAP no README mostra preparo para legado enterprise.",
+    milestones: [
+      {
+        title: "API REST",
+        tasks: [
+          "Crie CRUD REST (Node/Express, FastAPI ou Go)",
+          "Documente rotas, status codes e exemplos curl",
+          "Teste com Postman ou Bruno e exporte a collection",
+        ],
+        deliverable: "API REST no ar + collection no repo",
+      },
+      {
+        title: "SOAP (legado)",
+        tasks: [
+          "Exponha ou consuma um serviço SOAP simples (XML)",
+          "Explique no README: envelope, WSDL e quando SOAP ainda aparece",
+          "Compare em 5 linhas REST vs SOAP",
+        ],
+        deliverable: "Pasta /soap com exemplo e notas",
+      },
+      {
+        title: "Webhooks",
+        tasks: [
+          "Endpoint POST /webhooks/demo que valida uma assinatura HMAC",
+          "Logue o payload e responda 200 rápido",
+          "Simule retentativas (script ou README com curl)",
+        ],
+        deliverable: "Receptor de webhook testável",
+      },
+    ],
+    readmeChecklist: [
+      "Tabela REST vs SOAP vs Webhooks (quando usar cada um)",
+      "Como subir a API e testar",
+      "Como validar a assinatura do webhook",
+      "Limitações e próximos passos",
+    ],
+    pushSteps: [
+      "Repo público portfolio-apis-rest-soap-webhooks",
+      "Pastas: rest/, soap/, webhooks/, docs/",
+      "Commits por tipo de integração",
+      "Fixe no perfil GitHub",
+    ],
+    demoIdeas: [
+      "OpenAPI/Swagger da API REST",
+      "Replay de webhook com firma inválida (deve falhar)",
+      "Docker Compose subindo tudo",
+    ],
+  },
+  {
     id: "devsecops",
     stack: "DevOps / DevSecOps",
     title: "App web com pipeline seguro",

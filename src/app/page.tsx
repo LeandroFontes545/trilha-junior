@@ -39,8 +39,9 @@ export default function Home() {
             Junior, Go, DevOps e DevSecOps — em linguagem fácil.
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-teal-100/75 sm:text-lg">
-            Landing page estática com cursos e trilhas de portfólio. Sem API
-            keys, sem backend e sem hospedagem na sua rede pessoal.
+            Landing page estática com cursos (inclui REST, SOAP e Webhooks) e
+            trilhas de portfólio. Sem API keys, sem backend e sem hospedagem na
+            sua rede pessoal.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a

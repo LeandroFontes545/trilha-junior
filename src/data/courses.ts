@@ -4,6 +4,7 @@ export type CourseCategory =
   | "fundamentos"
   | "linguagens"
   | "fullstack"
+  | "apis"
   | "devops"
   | "ia"
   | "chatbots"
@@ -49,6 +50,11 @@ export const CATEGORY_META: Record<
     blurb:
       "Front + back + banco + deploy: o perfil mais pedido em vagas junior generalistas.",
   },
+  apis: {
+    label: "APIs: REST, SOAP e Webhooks",
+    blurb:
+      "Em linguagem fácil: como sistemas conversam — REST (o mais usado), SOAP (legado/enterprise) e Webhooks (avisos em tempo real).",
+  },
   devops: {
     label: "DevOps e DevSecOps",
     blurb:
@@ -89,16 +95,21 @@ export const LEARNING_PATH = [
   },
   {
     step: 4,
+    title: "APIs",
+    detail: "REST no dia a dia, SOAP no legado e Webhooks para eventos.",
+  },
+  {
+    step: 5,
     title: "DevOps",
     detail: "Docker e pipeline: o código sobe sozinho com testes.",
   },
   {
-    step: 5,
+    step: 6,
     title: "DevSecOps",
     detail: "Segurança no pipeline (SAST, deps, DAST) + monitoramento.",
   },
   {
-    step: 6,
+    step: 7,
     title: "Portfólio GitHub",
     detail: "Publique 1 projeto por stack e fixe no perfil.",
   },
@@ -681,6 +692,124 @@ export const courses: Course[] = [
     pathOrder: 33,
   },
   {
+    id: "mdn-rest-http",
+    title: "MDN — HTTP e APIs REST (visão prática)",
+    provider: "Mozilla MDN",
+    language: "Inglês / PT parcial",
+    category: "apis",
+    level: "iniciante",
+    employability: "muito-alta",
+    duration: "2–4 dias",
+    why: "REST é o jeito mais comum de API hoje. Entender GET/POST, status codes e JSON é básico de vaga junior.",
+    accessUrl: "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+    downloadUrl:
+      "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs/Fetching_data",
+    downloadLabel: "Guia Fetch / dados na web",
+    tags: ["REST", "HTTP", "JSON", "iniciante"],
+    pathOrder: 34,
+  },
+  {
+    id: "postman-api-fundamentals",
+    title: "Postman Academy — API Fundamentals",
+    provider: "Postman",
+    language: "Inglês",
+    category: "apis",
+    level: "iniciante",
+    employability: "muito-alta",
+    duration: "algumas horas",
+    why: "Aprende a testar APIs REST na mão (sem medo): requests, collections e documentação viva.",
+    accessUrl: "https://academy.postman.com/path/api-fundamentals",
+    downloadUrl: "https://learning.postman.com/docs/getting-started/overview/",
+    downloadLabel: "Docs Postman (gratuito)",
+    tags: ["REST", "Postman", "teste de API"],
+    pathOrder: 35,
+  },
+  {
+    id: "microsoft-rest-api",
+    title: "Microsoft Learn — Design e consumo de APIs REST",
+    provider: "Microsoft Learn",
+    language: "Inglês / PT disponível",
+    category: "apis",
+    level: "intermediario",
+    employability: "muito-alta",
+    duration: "1–2 dias",
+    why: "Mostra boas práticas de REST (rotas, versionamento, erros) — o que recrutadores esperam em código limpo.",
+    accessUrl:
+      "https://learn.microsoft.com/en-us/training/modules/build-web-api-aspnet-core/",
+    downloadUrl:
+      "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design",
+    downloadLabel: "Guia de design de API",
+    tags: ["REST", "ASP.NET", "design"],
+    pathOrder: 36,
+  },
+  {
+    id: "soap-w3c",
+    title: "SOAP — especificação e conceitos (W3C / MDN)",
+    provider: "W3C / MDN",
+    language: "Inglês",
+    category: "apis",
+    level: "intermediario",
+    employability: "alta",
+    duration: "1–2 dias",
+    why: "SOAP ainda aparece em bancos, governo e integrações antigas. Saber XML + envelope SOAP diferencia no suporte enterprise.",
+    accessUrl: "https://www.w3.org/TR/soap12-part1/",
+    downloadUrl:
+      "https://developer.mozilla.org/en-US/docs/Web/XML/XML_introduction",
+    downloadLabel: "Introdução a XML (MDN)",
+    tags: ["SOAP", "XML", "enterprise"],
+    pathOrder: 37,
+  },
+  {
+    id: "ms-soap-wcf",
+    title: "Microsoft Learn — serviços SOAP / WCF (legado)",
+    provider: "Microsoft Learn",
+    language: "Inglês / PT disponível",
+    category: "apis",
+    level: "intermediario",
+    employability: "alta",
+    duration: "2–3 dias",
+    why: "Muitos sistemas corporativos ainda expõem SOAP. Útil para manter e integrar sem reinventar a roda.",
+    accessUrl:
+      "https://learn.microsoft.com/en-us/dotnet/framework/wcf/whats-wcf",
+    downloadUrl:
+      "https://learn.microsoft.com/en-us/dotnet/framework/wcf/feature-details/how-to-create-a-basic-wcf-web-http-service",
+    downloadLabel: "Tutorial WCF / serviço",
+    tags: ["SOAP", "WCF", ".NET"],
+    pathOrder: 38,
+  },
+  {
+    id: "webhooks-github",
+    title: "GitHub Docs — Webhooks",
+    provider: "GitHub",
+    language: "Inglês",
+    category: "apis",
+    level: "iniciante",
+    employability: "muito-alta",
+    duration: "algumas horas",
+    why: "Webhook = “me avise quando algo acontecer”. Essencial em CI, bots, pagamentos e integrações modernas.",
+    accessUrl: "https://docs.github.com/en/webhooks",
+    downloadUrl: "https://docs.github.com/en/webhooks/webhook-events-and-payloads",
+    downloadLabel: "Eventos e payloads",
+    tags: ["Webhooks", "eventos", "integração"],
+    pathOrder: 39,
+  },
+  {
+    id: "webhooks-stripe",
+    title: "Stripe Docs — Receber Webhooks",
+    provider: "Stripe",
+    language: "Inglês",
+    category: "apis",
+    level: "intermediario",
+    employability: "muito-alta",
+    duration: "1 dia",
+    why: "Guia claro de endpoint, assinatura e retentativas — o padrão que quase todo SaaS copia para Webhooks.",
+    accessUrl: "https://docs.stripe.com/webhooks",
+    downloadUrl: "https://docs.stripe.com/webhooks/signatures",
+    downloadLabel: "Verificar assinatura do webhook",
+    tags: ["Webhooks", "segurança", "SaaS"],
+    pathOrder: 40,
+  },
+  {
     id: "ms-ai-red-teaming-101",
     title: "AI Red Teaming 101",
     provider: "Microsoft AI Red Team",
@@ -695,7 +824,7 @@ export const courses: Course[] = [
       "https://download.microsoft.com/download/5b4d1684-798f-4040-ae80-eb8e1a1b3411/AI-Red-Teaming-101.pptx",
     downloadLabel: "Baixar slides oficiais (PPTX)",
     tags: ["prompt injection", "multi-turn", "PyRIT", "gratuito"],
-    pathOrder: 37,
+    pathOrder: 47,
     updated: "2025–2026",
     aiFocus:
       "Prompt injection direta e indireta, ataques multi-turn (Crescendo, Skeleton Key) e automação com PyRIT.",
@@ -715,7 +844,7 @@ export const courses: Course[] = [
       "https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/",
     downloadLabel: "Baixar Top 10 LLM 2025 (PDF)",
     tags: ["OWASP", "LLM", "metodologia", "gratuito"],
-    pathOrder: 38,
+    pathOrder: 48,
     updated: "2025 (edição atual)",
     aiFocus:
       "Prompt injection, vazamento de system prompt, excessive agency, envenenamento de dados e de vetores (RAG).",
@@ -734,7 +863,7 @@ export const courses: Course[] = [
     downloadUrl: "https://portswigger.net/web-security/all-labs",
     downloadLabel: "Lista completa de labs gratuitos",
     tags: ["web", "Burp Suite", "LLM APIs", "gratuito"],
-    pathOrder: 39,
+    pathOrder: 49,
     updated: "2026 (atualização contínua)",
     aiFocus:
       "Abuso de APIs expostas ao LLM, prompt injection indireta e output inseguro levando a XSS.",
@@ -753,7 +882,7 @@ export const courses: Course[] = [
     downloadUrl: "https://gandalf.lakera.ai/baseline",
     downloadLabel: "Começar pelo nível 1",
     tags: ["jailbreak", "CTF", "guardrails", "gratuito"],
-    pathOrder: 40,
+    pathOrder: 50,
     updated: "2025–2026",
     aiFocus: "Jailbreak, bypass de guardrails e extração de dados sensíveis do modelo.",
   },
@@ -771,7 +900,7 @@ export const courses: Course[] = [
     downloadUrl: "https://certifications.tcm-sec.com/papa/",
     downloadLabel: "Detalhes da certificação PAPA",
     tags: ["pentest de IA", "PAPA", "LLM", "pago"],
-    pathOrder: 41,
+    pathOrder: 51,
     updated: "2026",
     aiFocus:
       "Como LLMs funcionam, engenharia social contra o modelo, prompt injection com encoding e ofuscação.",
@@ -790,7 +919,7 @@ export const courses: Course[] = [
     downloadUrl: "https://academy.hackthebox.com/catalogue",
     downloadLabel: "Catálogo de módulos",
     tags: ["SAIF", "Google", "labs", "freemium"],
-    pathOrder: 42,
+    pathOrder: 52,
     updated: "2025–2026",
     aiFocus:
       "Fundamentos de ML, prompt injection, ataques a dados e modelos, evasão e riscos de deploy.",
@@ -810,7 +939,7 @@ export const courses: Course[] = [
       "https://github.com/mitre-atlas/atlas-data/archive/refs/heads/main.zip",
     downloadLabel: "Baixar base ATLAS (ZIP)",
     tags: ["ATLAS", "TTPs", "estudos de caso", "gratuito"],
-    pathOrder: 43,
+    pathOrder: 53,
     updated: "v2026.10",
     aiFocus:
       "Matriz de táticas contra sistemas de IA e estudos de caso de ataques reais.",
@@ -829,7 +958,7 @@ export const courses: Course[] = [
     downloadUrl: "https://crucible.dreadnode.io/challenges",
     downloadLabel: "Lista de desafios",
     tags: ["CTF", "adversarial ML", "Python", "gratuito"],
-    pathOrder: 44,
+    pathOrder: 54,
     updated: "2026",
     aiFocus:
       "Prompt injection, evasão de classificadores, extração e inversão de modelos.",
@@ -848,7 +977,7 @@ export const courses: Course[] = [
     downloadUrl: "https://github.com/Azure/PyRIT/archive/refs/heads/main.zip",
     downloadLabel: "Baixar PyRIT (ZIP) — veja também garak e promptfoo",
     tags: ["PyRIT", "garak", "promptfoo", "gratuito"],
-    pathOrder: 45,
+    pathOrder: 55,
     updated: "2026 (commits em nov/2026)",
     aiFocus:
       "Scans automatizados de jailbreak, vazamento e alucinação; red teaming de agentes mapeado ao OWASP LLM.",
@@ -867,7 +996,7 @@ export const courses: Course[] = [
     downloadUrl: "https://www.alteredsecurity.com/cairtp-bootcamp",
     downloadLabel: "Versão bootcamp ao vivo",
     tags: ["Copilot", "M365", "Azure", "pago"],
-    pathOrder: 46,
+    pathOrder: 56,
     updated: "2026",
     aiFocus:
       "Envenenamento de contexto do Copilot, abuso de permissões e exfiltração via IA corporativa.",
@@ -886,7 +1015,7 @@ export const courses: Course[] = [
     downloadUrl: "https://www.offsec.com/courses/ai-300/",
     downloadLabel: "Syllabus e materiais (após matrícula)",
     tags: ["OSAI", "multi-agente", "OffSec", "pago"],
-    pathOrder: 47,
+    pathOrder: 57,
     updated: "2026",
     aiFocus:
       "Exploração de IA generativa, LLMs, pipelines de dados e ambientes multi-agente.",
@@ -907,7 +1036,7 @@ export const courses: Course[] = [
       "https://www.sans.org/cyber-security-courses/offensive-ai-attack-tools-techniques/",
     downloadLabel: "Syllabus completo",
     tags: ["IA ofensiva", "OSINT", "phishing", "pago"],
-    pathOrder: 48,
+    pathOrder: 58,
     updated: "2026",
     aiFocus:
       "Recon e OSINT com IA, phishing gerado por IA e bypass de guardrails — com módulo de ética e OPSEC.",
@@ -926,7 +1055,7 @@ export const courses: Course[] = [
     downloadUrl: "https://www.sans.org/cyber-security-courses/adversarial-ai",
     downloadLabel: "Syllabus e datas",
     tags: ["agentes", "MCP", "RAG", "pago"],
-    pathOrder: 49,
+    pathOrder: 59,
     updated: "2026",
     aiFocus:
       "RAG, envenenamento de memória, plan injection e tool poisoning em agentes/MCP, roubo e envenenamento de modelos.",
@@ -947,7 +1076,7 @@ export const courses: Course[] = [
       "https://www.sans.org/cyber-security-courses/red-team-operations-adversary-emulation/",
     downloadLabel: "Syllabus e demo do curso",
     tags: ["C2", "MCP", "emulação", "pago"],
-    pathOrder: 50,
+    pathOrder: 60,
     updated: "2026",
     aiFocus:
       "Operações de C2 com MCP, evasão desenvolvida com IA e restauração de ferramentas assistida por IA.",
