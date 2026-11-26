@@ -14,7 +14,7 @@ export function LearningPath({
   id = "trilha",
   eyebrow = "Rota recomendada",
   title = "Rota fácil até DevOps, DevSecOps e portfólio",
-  description = "Ordem sugerida em linguagem simples: do básico ao pipeline com segurança, usando também Go e o estudo de caso Task Manager.",
+  description = "Ordem sugerida em linguagem simples: do básico ao pipeline com segurança, incluindo Go, Docker e CI/CD.",
   steps = LEARNING_PATH,
 }: LearningPathProps) {
   return (

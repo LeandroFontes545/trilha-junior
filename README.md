@@ -6,7 +6,6 @@ Catálogo curado de cursos para começar como **desenvolvedor junior** e **desen
 
 - Rota sugerida (fundamentos → linguagens/Go → fullstack → DevOps → DevSecOps → portfólio)
 - Cursos com acesso e download, incluindo **Go**, **DevOps** e **DevSecOps**
-- PDFs do estudo de caso Task Manager em `/public/materiais`
 - Trilhas de portfólio (JS/TS, Python, SQL, Java, Go, fullstack, DevSecOps, chatbots/IA)
 - Trilha **Red Team com IA**: só cursos atualizados de 2025 em diante, todos com conteúdo de IA
 - Download do guia em Markdown ou JSON

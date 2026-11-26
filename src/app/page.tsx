@@ -3,7 +3,6 @@ import { LearningPath } from "@/components/learning-path";
 import { PortfolioTrails } from "@/components/portfolio-trails";
 import { SiteHeader } from "@/components/site-header";
 import { RED_TEAM_PATH } from "@/data/courses";
-import { StudyMaterials } from "@/components/study-materials";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Download, ListOrdered } from "lucide-react";
@@ -39,8 +38,9 @@ export default function Home() {
             Junior, Go, DevOps e DevSecOps — em linguagem fácil.
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-teal-100/75 sm:text-lg">
-            Cursos, trilhas de portfólio no GitHub e os PDFs do estudo de caso
-            Task Manager (Docker, CI/CD, Bandit, ZAP, Prometheus).
+            Cursos de alta empregabilidade, rota fullstack e trilhas de
+            portfólio para o GitHub — inclusive Docker, CI/CD e segurança no
+            pipeline.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -85,14 +85,13 @@ export default function Home() {
           description="Todos os cursos são de 2025 em diante e incluem IA. Pratique apenas em labs, CTFs ou com autorização por escrito do dono do sistema."
           steps={RED_TEAM_PATH}
         />
-        <StudyMaterials />
         <CourseCatalog />
         <PortfolioTrails />
 
         <footer className="border-t border-slate-200/80 px-4 py-10 text-center text-sm text-slate-500 sm:px-6">
           <p>
-            Trilha Junior · Go, DevOps, DevSecOps e portfólios GitHub · PDFs do
-            estudo de caso inclusos.
+            Trilha Junior · Go, DevOps, DevSecOps e portfólios GitHub · materiais
+            gratuitos quando disponíveis.
           </p>
           <p className="mt-2">
             <a

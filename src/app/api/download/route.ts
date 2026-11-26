@@ -1,5 +1,4 @@
 import { courses, toMarkdownGuide } from "@/data/courses";
-import { STUDY_MATERIALS } from "@/data/materials";
 import { PORTFOLIO_TRAILS, toMarkdownPortfolios } from "@/data/portfolios";
 
 export async function GET(request: Request) {
@@ -8,11 +7,7 @@ export async function GET(request: Request) {
 
   if (format === "json") {
     return new Response(
-      JSON.stringify(
-        { courses, portfolios: PORTFOLIO_TRAILS, materials: STUDY_MATERIALS },
-        null,
-        2,
-      ),
+      JSON.stringify({ courses, portfolios: PORTFOLIO_TRAILS }, null, 2),
       {
         headers: {
           "Content-Type": "application/json; charset=utf-8",

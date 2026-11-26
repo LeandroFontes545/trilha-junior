@@ -1,4 +1,3 @@
-import { STUDY_MATERIALS } from "@/data/materials";
 import { toMarkdownPortfolios } from "@/data/portfolios";
 
 export type CourseCategory =
@@ -53,7 +52,7 @@ export const CATEGORY_META: Record<
   devops: {
     label: "DevOps e DevSecOps",
     blurb:
-      "Em linguagem fácil: Docker, CI/CD, scans de segurança e monitoramento — incluindo o estudo de caso Task Manager.",
+      "Em linguagem fácil: Docker, CI/CD, scans de segurança e monitoramento da aplicação.",
   },
   ia: {
     label: "Inteligência Artificial",
@@ -101,7 +100,7 @@ export const LEARNING_PATH = [
   {
     step: 6,
     title: "Portfólio GitHub",
-    detail: "Publique 1 projeto por stack — inclusive o Task Manager seguro.",
+    detail: "Publique 1 projeto por stack e fixe no perfil.",
   },
 ];
 
@@ -642,7 +641,7 @@ export const courses: Course[] = [
     level: "iniciante",
     employability: "alta",
     duration: "1–2 dias",
-    why: "Mesmo fluxo do estudo de caso Task Manager: pipeline com build, testes e segurança.",
+    why: "Pipeline com build, testes e segurança — o fluxo clássico de CI/CD em times DevOps.",
     accessUrl: "https://docs.gitlab.com/ee/ci/",
     downloadUrl: "https://docs.gitlab.com/ee/ci/quick_start/",
     downloadLabel: "Quick start GitLab CI",
@@ -680,54 +679,6 @@ export const courses: Course[] = [
     downloadLabel: "Tutoriais Grafana",
     tags: ["Prometheus", "Grafana", "monitoramento"],
     pathOrder: 33,
-  },
-  {
-    id: "caso-enunciado",
-    title: "Estudo de caso Hackers do Bem — enunciado",
-    provider: "Hackers do Bem / especialização DevSecOps",
-    language: "Português",
-    category: "devops",
-    level: "iniciante",
-    employability: "alta",
-    duration: "leitura guiada",
-    why: "Em português e direto: requisitos, Docker, CI/CD e segurança do Task Manager. Base do seu portfólio DevSecOps.",
-    accessUrl: "/materiais/enunciado-estudo-caso-hackersdobem.pdf",
-    downloadUrl: "/materiais/enunciado-estudo-caso-hackersdobem.pdf",
-    downloadLabel: "Baixar enunciado (PDF)",
-    tags: ["estudo de caso", "português", "Task Manager"],
-    pathOrder: 34,
-  },
-  {
-    id: "caso-relatorio",
-    title: "Relatório técnico DevSecOps — Task Manager",
-    provider: "Leandro Fontes",
-    language: "Português",
-    category: "devops",
-    level: "intermediario",
-    employability: "muito-alta",
-    duration: "consulta",
-    why: "Mostra RF/RNF, ameaças, pipeline, SAST/DAST e monitoramento — ótimo modelo de documentação para o GitHub.",
-    accessUrl: "/materiais/relatorio-tecnico-estudo-caso-devsecops.pdf",
-    downloadUrl: "/materiais/relatorio-tecnico-estudo-caso-devsecops.pdf",
-    downloadLabel: "Baixar relatório (PDF)",
-    tags: ["relatório", "CI/CD", "segurança"],
-    pathOrder: 35,
-  },
-  {
-    id: "caso-docs",
-    title: "Documentação técnica — erros e soluções",
-    provider: "Leandro Fontes",
-    language: "Português",
-    category: "devops",
-    level: "intermediario",
-    employability: "muito-alta",
-    duration: "manual de consulta",
-    why: "Quando Bandit, ZAP, Docker ou GitLab falham, este PDF explica causa e comando de correção — linguagem de quem já passou pelo erro.",
-    accessUrl: "/materiais/documentacao-tecnica-devsecops-task-manager.pdf",
-    downloadUrl: "/materiais/documentacao-tecnica-devsecops-task-manager.pdf",
-    downloadLabel: "Baixar documentação (PDF)",
-    tags: ["Bandit", "ZAP", "Prometheus", "troubleshooting"],
-    pathOrder: 36,
   },
   {
     id: "ms-ai-red-teaming-101",
@@ -1000,8 +951,7 @@ export const courses: Course[] = [
     updated: "2026",
     aiFocus:
       "Operações de C2 com MCP, evasão desenvolvida com IA e restauração de ferramentas assistida por IA.",
-  },
-];
+  },];
 
 export function getCoursesByCategory(category: CourseCategory | "todos") {
   if (category === "todos") {
@@ -1055,18 +1005,6 @@ export function toMarkdownGuide(list: Course[] = courses): string {
         "",
       );
     }
-  });
-
-  lines.push("---", "", "## Materiais DevSecOps (PDFs)", "");
-  STUDY_MATERIALS.forEach((m) => {
-    lines.push(
-      `### ${m.title}`,
-      m.plainSummary,
-      `- Fonte: ${m.sourceLabel}`,
-      `- Download: ${m.downloadUrl}`,
-      ...m.whatYouLearn.map((w) => `- Aprende: ${w}`),
-      "",
-    );
   });
 
   lines.push(
