@@ -1,11 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
-  // Allow preview/dev access via 127.0.0.1 (HMR + client hydration)
-  allowedDevOrigins: ["127.0.0.1"],
+  // Static landing page only — no Node server routes in production builds.
+  output: "export",
+  images: { unoptimized: true },
   turbopack: {
     rules: {
       "*.css": {

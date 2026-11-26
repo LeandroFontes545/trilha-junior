@@ -1,29 +1,30 @@
 # Trilha Junior
 
-Catálogo curado de cursos para começar como **desenvolvedor junior** e **desenvolvedor de chatbots**, com foco em linguagens de alta empregabilidade e IA.
+Landing page **estática** com cursos (Go, DevOps, DevSecOps, fullstack, IA, Red Team) e trilhas de portfólio para o GitHub.
 
-## O que tem aqui
+## Segurança
 
-- Rota sugerida (fundamentos → linguagens/Go → fullstack → DevOps → DevSecOps → portfólio)
-- Cursos com acesso e download, incluindo **Go**, **DevOps** e **DevSecOps**
-- Trilhas de portfólio (JS/TS, Python, SQL, Java, Go, fullstack, DevSecOps, chatbots/IA)
-- Trilha **Red Team com IA**: só cursos atualizados de 2025 em diante, todos com conteúdo de IA
-- Download do guia em Markdown ou JSON
+- Sem chaves de API, tokens ou backend próprio
+- Sem formulários que enviem dados a um servidor deste projeto
+- Downloads do guia são gerados no navegador (Blob)
+- O site público roda em hosting na nuvem — **não** na máquina nem na rede doméstica do autor
+- Ver [SECURITY.md](./SECURITY.md)
 
-## Como rodar
+## Como rodar localmente (só para desenvolvimento)
 
 ```bash
 npm install
-npm run dev -- --port 4317
+npm run build
+npm start
 ```
 
-Abra [http://localhost:4317](http://localhost:4317).
+`npm start` serve a pasta estática `out/`.
 
-## Downloads do guia
+## Deploy
 
-- Markdown: `/api/download?format=md`
-- JSON: `/api/download?format=json`
+- **Produção:** Cursor Apps (nuvem) — fora da sua rede pessoal
+- **Opcional:** GitHub Pages via `.github/workflows/pages.yml` (ative Pages no repositório)
 
 ## Stack
 
-Next.js, TypeScript, Tailwind CSS, shadcn/ui.
+Next.js (static export), TypeScript, Tailwind CSS, shadcn/ui primitives.

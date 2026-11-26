@@ -1,11 +1,12 @@
 import { CourseCatalog } from "@/components/course-catalog";
+import { DownloadButtons } from "@/components/download-buttons";
 import { LearningPath } from "@/components/learning-path";
 import { PortfolioTrails } from "@/components/portfolio-trails";
 import { SiteHeader } from "@/components/site-header";
 import { RED_TEAM_PATH } from "@/data/courses";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { Download, ListOrdered } from "lucide-react";
+import { ListOrdered } from "lucide-react";
 
 export default function Home() {
   return (
@@ -38,9 +39,8 @@ export default function Home() {
             Junior, Go, DevOps e DevSecOps — em linguagem fácil.
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-teal-100/75 sm:text-lg">
-            Cursos de alta empregabilidade, rota fullstack e trilhas de
-            portfólio para o GitHub — inclusive Docker, CI/CD e segurança no
-            pipeline.
+            Landing page estática com cursos e trilhas de portfólio. Sem API
+            keys, sem backend e sem hospedagem na sua rede pessoal.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -53,25 +53,7 @@ export default function Home() {
               <ListOrdered className="size-4" />
               Ver cursos
             </a>
-            <a
-              href="/api/download?format=md"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "lg" }),
-                "h-11 gap-2 border-teal-200/40 bg-white/5 text-white hover:bg-white/10 hover:text-white",
-              )}
-            >
-              <Download className="size-4" />
-              Baixar guia (Markdown)
-            </a>
-            <a
-              href="/api/download?format=json"
-              className={cn(
-                buttonVariants({ variant: "ghost", size: "lg" }),
-                "h-11 gap-2 text-teal-100 hover:bg-white/10 hover:text-white",
-              )}
-            >
-              Baixar JSON
-            </a>
+            <DownloadButtons variant="hero" />
           </div>
         </div>
       </section>
@@ -90,16 +72,11 @@ export default function Home() {
 
         <footer className="border-t border-slate-200/80 px-4 py-10 text-center text-sm text-slate-500 sm:px-6">
           <p>
-            Trilha Junior · Go, DevOps, DevSecOps e portfólios GitHub · materiais
-            gratuitos quando disponíveis.
+            Trilha Junior · landing page estática · sem chaves de API · hosting
+            apenas na nuvem.
           </p>
           <p className="mt-2">
-            <a
-              href="/api/download?format=md"
-              className="font-medium text-teal-700 underline-offset-2 hover:underline"
-            >
-              Download do guia completo
-            </a>
+            <DownloadButtons variant="footer" />
           </p>
         </footer>
       </div>
