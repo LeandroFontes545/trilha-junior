@@ -1,0 +1,98 @@
+import { CourseCatalog } from "@/components/course-catalog";
+import { LearningPath } from "@/components/learning-path";
+import { SiteHeader } from "@/components/site-header";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { Download, ListOrdered } from "lucide-react";
+
+export default function Home() {
+  return (
+    <main id="topo" className="flex-1">
+      <section className="relative isolate min-h-[100svh] overflow-hidden bg-[#062e2b] text-white">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 hero-mesh"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 right-0 w-full max-w-3xl hero-code-panel opacity-40 sm:opacity-55"
+        />
+        <div
+          aria-hidden
+          className="absolute -top-24 -left-16 size-[28rem] rounded-full bg-teal-400/20 blur-3xl hero-orb"
+        />
+        <div
+          aria-hidden
+          className="absolute right-[-10%] bottom-[-20%] size-[32rem] rounded-full bg-cyan-300/15 blur-3xl hero-orb-delayed"
+        />
+
+        <SiteHeader />
+
+        <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-center px-4 pb-20 pt-28 sm:px-6">
+          <p className="font-display text-5xl font-semibold tracking-tight text-white sm:text-7xl md:text-8xl">
+            Trilha Junior
+          </p>
+          <h1 className="mt-5 max-w-2xl text-2xl font-medium leading-snug text-teal-50/95 sm:text-3xl md:text-4xl">
+            Os melhores cursos para entrar como dev junior — e construir chatbots
+            com IA.
+          </h1>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-teal-100/75 sm:text-lg">
+            Seleção focada em linguagens com alta empregabilidade, fundamentos
+            sólidos e uma rota prática até o seu primeiro chatbot de portfólio.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href="#cursos"
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "h-11 gap-2 bg-amber-400 text-teal-950 hover:bg-amber-300",
+              )}
+            >
+              <ListOrdered className="size-4" />
+              Ver cursos
+            </a>
+            <a
+              href="/api/download?format=md"
+              className={cn(
+                buttonVariants({ variant: "outline", size: "lg" }),
+                "h-11 gap-2 border-teal-200/40 bg-white/5 text-white hover:bg-white/10 hover:text-white",
+              )}
+            >
+              <Download className="size-4" />
+              Baixar guia (Markdown)
+            </a>
+            <a
+              href="/api/download?format=json"
+              className={cn(
+                buttonVariants({ variant: "ghost", size: "lg" }),
+                "h-11 gap-2 text-teal-100 hover:bg-white/10 hover:text-white",
+              )}
+            >
+              Baixar JSON
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div className="relative bg-[linear-gradient(180deg,#f3faf8_0%,#eef6f4_40%,#f8fafc_100%)]">
+        <LearningPath />
+        <CourseCatalog />
+
+        <footer className="border-t border-slate-200/80 px-4 py-10 text-center text-sm text-slate-500 sm:px-6">
+          <p>
+            Trilha Junior · curadoria para carreira junior e chatbots · materiais
+            gratuitos quando disponíveis.
+          </p>
+          <p className="mt-2">
+            <a
+              href="/api/download?format=md"
+              className="font-medium text-teal-700 underline-offset-2 hover:underline"
+            >
+              Download do guia completo
+            </a>
+          </p>
+        </footer>
+      </div>
+    </main>
+  );
+}
