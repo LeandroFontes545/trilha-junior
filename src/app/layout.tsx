@@ -13,9 +13,9 @@ const syne = Syne({
 });
 
 export const metadata: Metadata = {
-  title: "Trilha Junior — Cursos, Fullstack e Portfólio GitHub",
+  title: "Trilha Junior — Go, DevOps, DevSecOps e Portfólio",
   description:
-    "Cursos de linguagens com alta empregabilidade, fullstack, IA e chatbots, mais trilhas de portfólio para publicar no GitHub.",
+    "Cursos em linguagem fácil: Go, DevOps, DevSecOps, fullstack e IA, com PDFs do estudo de caso Task Manager e trilhas de portfólio no GitHub.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -11,12 +11,11 @@ export function LearningPath() {
           Rota recomendada
         </p>
         <h2 className="font-display text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
-          Seis passos até o portfólio no GitHub
+          Rota fácil até DevOps, DevSecOps e portfólio
         </h2>
         <p className="mt-2 text-slate-600">
-          Siga nesta ordem se você está começando do zero. Cada passo fecha um
-          gap típico de vagas junior — inclusive fullstack e publicação no
-          GitHub.
+          Ordem sugerida em linguagem simples: do básico ao pipeline com
+          segurança, usando também Go e o estudo de caso Task Manager.
         </p>
       </div>
 

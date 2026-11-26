@@ -2,6 +2,7 @@ import { CourseCatalog } from "@/components/course-catalog";
 import { LearningPath } from "@/components/learning-path";
 import { PortfolioTrails } from "@/components/portfolio-trails";
 import { SiteHeader } from "@/components/site-header";
+import { StudyMaterials } from "@/components/study-materials";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Download, ListOrdered } from "lucide-react";
@@ -34,13 +35,11 @@ export default function Home() {
             Trilha Junior
           </p>
           <h1 className="mt-5 max-w-2xl text-2xl font-medium leading-snug text-teal-50/95 sm:text-3xl md:text-4xl">
-            Cursos junior, fullstack e IA — com trilhas de portfólio para o
-            GitHub.
+            Junior, Go, DevOps e DevSecOps — em linguagem fácil.
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-teal-100/75 sm:text-lg">
-            Linguagens de alta empregabilidade, rota fullstack e projetos
-            prontos para publicar no GitHub, além do caminho até chatbots com
-            IA.
+            Cursos, trilhas de portfólio no GitHub e os PDFs do estudo de caso
+            Task Manager (Docker, CI/CD, Bandit, ZAP, Prometheus).
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -78,13 +77,14 @@ export default function Home() {
 
       <div className="relative bg-[linear-gradient(180deg,#f3faf8_0%,#eef6f4_40%,#f8fafc_100%)]">
         <LearningPath />
+        <StudyMaterials />
         <CourseCatalog />
         <PortfolioTrails />
 
         <footer className="border-t border-slate-200/80 px-4 py-10 text-center text-sm text-slate-500 sm:px-6">
           <p>
-            Trilha Junior · cursos, fullstack e portfólios GitHub · materiais
-            gratuitos quando disponíveis.
+            Trilha Junior · Go, DevOps, DevSecOps e portfólios GitHub · PDFs do
+            estudo de caso inclusos.
           </p>
           <p className="mt-2">
             <a

@@ -1,9 +1,11 @@
+import { STUDY_MATERIALS } from "@/data/materials";
 import { toMarkdownPortfolios } from "@/data/portfolios";
 
 export type CourseCategory =
   | "fundamentos"
   | "linguagens"
   | "fullstack"
+  | "devops"
   | "ia"
   | "chatbots";
 
@@ -38,12 +40,17 @@ export const CATEGORY_META: Record<
   linguagens: {
     label: "Linguagens com alta empregabilidade",
     blurb:
-      "JavaScript/TypeScript, Python, SQL e Java — as stacks mais pedidas em vagas junior.",
+      "JavaScript/TypeScript, Python, SQL, Java e Go — stacks pedidas em vagas junior e DevOps.",
   },
   fullstack: {
     label: "Fullstack",
     blurb:
       "Front + back + banco + deploy: o perfil mais pedido em vagas junior generalistas.",
+  },
+  devops: {
+    label: "DevOps e DevSecOps",
+    blurb:
+      "Em linguagem fácil: Docker, CI/CD, scans de segurança e monitoramento — incluindo o estudo de caso Task Manager.",
   },
   ia: {
     label: "Inteligência Artificial",
@@ -65,28 +72,28 @@ export const LEARNING_PATH = [
   },
   {
     step: 2,
-    title: "Linguagem principal",
-    detail: "JavaScript/TypeScript + Python (dupla com mais vagas junior).",
+    title: "Linguagens",
+    detail: "JS/TS + Python; depois Go para APIs e DevOps.",
   },
   {
     step: 3,
-    title: "Dados e SQL",
-    detail: "Consultas, modelagem básica e leitura de requisitos.",
-  },
-  {
-    step: 4,
     title: "Fullstack",
     detail: "Una front, API e banco num app deployado.",
   },
   {
+    step: 4,
+    title: "DevOps",
+    detail: "Docker e pipeline: o código sobe sozinho com testes.",
+  },
+  {
     step: 5,
-    title: "IA aplicada",
-    detail: "Prompts, embeddings e um projeto com modelo pronto (API).",
+    title: "DevSecOps",
+    detail: "Segurança no pipeline (SAST, deps, DAST) + monitoramento.",
   },
   {
     step: 6,
-    title: "Portfólio no GitHub",
-    detail: "Publique 1 projeto por stack e fixe no perfil.",
+    title: "Portfólio GitHub",
+    detail: "Publique 1 projeto por stack — inclusive o Task Manager seguro.",
   },
 ];
 
@@ -508,6 +515,184 @@ export const courses: Course[] = [
     tags: ["HTML", "CSS", "JavaScript", "HTTP"],
     pathOrder: 25,
   },
+  {
+    id: "go-tour",
+    title: "A Tour of Go",
+    provider: "Go.dev",
+    language: "Inglês (tem versão PT)",
+    category: "linguagens",
+    level: "iniciante",
+    employability: "muito-alta",
+    duration: "1–2 dias",
+    why: "Go é fácil de ler, rápido e muito usado em APIs, cloud e DevOps. O Tour ensina brincando no browser.",
+    accessUrl: "https://go.dev/tour/",
+    downloadUrl: "https://go.dev/dl/",
+    downloadLabel: "Baixar Go (instalador)",
+    tags: ["Go", "iniciante", "linguagem fácil"],
+    pathOrder: 26,
+  },
+  {
+    id: "go-by-example",
+    title: "Go by Example",
+    provider: "gobyexample.com",
+    language: "Inglês",
+    category: "linguagens",
+    level: "iniciante",
+    employability: "muito-alta",
+    duration: "1 semana",
+    why: "Receitas curtas (HTTP, JSON, goroutines). Ótimo para montar a primeira API em Go.",
+    accessUrl: "https://gobyexample.com/",
+    downloadUrl:
+      "https://github.com/mmcgrana/gobyexample/archive/refs/heads/master.zip",
+    downloadLabel: "Baixar exemplos (ZIP)",
+    tags: ["Go", "exemplos", "API"],
+    pathOrder: 27,
+  },
+  {
+    id: "go-docs",
+    title: "Effective Go + documentação oficial",
+    provider: "Go.dev",
+    language: "Inglês",
+    category: "linguagens",
+    level: "intermediario",
+    employability: "alta",
+    duration: "contínuo",
+    why: "Guia oficial do estilo Go — ajuda a escrever código limpo que times DevOps/cloud entendem.",
+    accessUrl: "https://go.dev/doc/effective_go",
+    downloadUrl: "https://go.dev/doc/",
+    downloadLabel: "Abrir docs oficiais",
+    tags: ["Go", "boas práticas", "docs"],
+    pathOrder: 28,
+  },
+  {
+    id: "docker-get-started",
+    title: "Docker — Get Started",
+    provider: "Docker",
+    language: "Inglês",
+    category: "devops",
+    level: "iniciante",
+    employability: "muito-alta",
+    duration: "1–2 dias",
+    why: "DevOps começa simples: empacotar a app num container. Sem isso, CI/CD e segurança ficam difíceis.",
+    accessUrl: "https://docs.docker.com/get-started/",
+    downloadUrl: "https://docs.docker.com/get-started/workshop/",
+    downloadLabel: "Workshop oficial Docker",
+    tags: ["Docker", "containers", "DevOps"],
+    pathOrder: 29,
+  },
+  {
+    id: "github-actions",
+    title: "GitHub Actions — Quickstart",
+    provider: "GitHub",
+    language: "Inglês",
+    category: "devops",
+    level: "iniciante",
+    employability: "muito-alta",
+    duration: "algumas horas",
+    why: "CI/CD fácil: a cada push, o GitHub testa e valida seu código. Alternativa leve ao GitLab CI.",
+    accessUrl: "https://docs.github.com/en/actions/quickstart",
+    downloadUrl:
+      "https://github.com/actions/starter-workflows/archive/refs/heads/main.zip",
+    downloadLabel: "Baixar workflows prontos (ZIP)",
+    tags: ["CI/CD", "GitHub Actions", "automação"],
+    pathOrder: 30,
+  },
+  {
+    id: "gitlab-cicd",
+    title: "GitLab CI/CD — Get started",
+    provider: "GitLab",
+    language: "Inglês",
+    category: "devops",
+    level: "iniciante",
+    employability: "alta",
+    duration: "1–2 dias",
+    why: "Mesmo fluxo do estudo de caso Task Manager: pipeline com build, testes e segurança.",
+    accessUrl: "https://docs.gitlab.com/ee/ci/",
+    downloadUrl: "https://docs.gitlab.com/ee/ci/quick_start/",
+    downloadLabel: "Quick start GitLab CI",
+    tags: ["GitLab", "pipeline", "DevOps"],
+    pathOrder: 31,
+  },
+  {
+    id: "owasp-devsecops",
+    title: "OWASP — DevSecOps Guideline (visão geral)",
+    provider: "OWASP",
+    language: "Inglês",
+    category: "devops",
+    level: "intermediario",
+    employability: "muito-alta",
+    duration: "leitura + prática",
+    why: "DevSecOps = colocar segurança no pipeline (SAST, deps, DAST). OWASP explica o mapa sem enrolação.",
+    accessUrl: "https://owasp.org/www-project-devsecops-guideline/",
+    downloadUrl: "https://www.zaproxy.org/docs/docker/baseline-scan/",
+    downloadLabel: "Guia ZAP Baseline (DAST)",
+    tags: ["DevSecOps", "OWASP", "ZAP", "segurança"],
+    pathOrder: 32,
+  },
+  {
+    id: "prometheus-grafana",
+    title: "Prometheus + Grafana — primeiros passos",
+    provider: "Prometheus / Grafana Labs",
+    language: "Inglês",
+    category: "devops",
+    level: "iniciante",
+    employability: "alta",
+    duration: "1–2 dias",
+    why: "Depois do deploy, você precisa ver se a app está viva. Métricas e alertas são o básico de observabilidade.",
+    accessUrl: "https://prometheus.io/docs/prometheus/latest/getting_started/",
+    downloadUrl: "https://grafana.com/tutorials/",
+    downloadLabel: "Tutoriais Grafana",
+    tags: ["Prometheus", "Grafana", "monitoramento"],
+    pathOrder: 33,
+  },
+  {
+    id: "caso-enunciado",
+    title: "Estudo de caso Hackers do Bem — enunciado",
+    provider: "Hackers do Bem / especialização DevSecOps",
+    language: "Português",
+    category: "devops",
+    level: "iniciante",
+    employability: "alta",
+    duration: "leitura guiada",
+    why: "Em português e direto: requisitos, Docker, CI/CD e segurança do Task Manager. Base do seu portfólio DevSecOps.",
+    accessUrl: "/materiais/enunciado-estudo-caso-hackersdobem.pdf",
+    downloadUrl: "/materiais/enunciado-estudo-caso-hackersdobem.pdf",
+    downloadLabel: "Baixar enunciado (PDF)",
+    tags: ["estudo de caso", "português", "Task Manager"],
+    pathOrder: 34,
+  },
+  {
+    id: "caso-relatorio",
+    title: "Relatório técnico DevSecOps — Task Manager",
+    provider: "Leandro Fontes",
+    language: "Português",
+    category: "devops",
+    level: "intermediario",
+    employability: "muito-alta",
+    duration: "consulta",
+    why: "Mostra RF/RNF, ameaças, pipeline, SAST/DAST e monitoramento — ótimo modelo de documentação para o GitHub.",
+    accessUrl: "/materiais/relatorio-tecnico-estudo-caso-devsecops.pdf",
+    downloadUrl: "/materiais/relatorio-tecnico-estudo-caso-devsecops.pdf",
+    downloadLabel: "Baixar relatório (PDF)",
+    tags: ["relatório", "CI/CD", "segurança"],
+    pathOrder: 35,
+  },
+  {
+    id: "caso-docs",
+    title: "Documentação técnica — erros e soluções",
+    provider: "Leandro Fontes",
+    language: "Português",
+    category: "devops",
+    level: "intermediario",
+    employability: "muito-alta",
+    duration: "manual de consulta",
+    why: "Quando Bandit, ZAP, Docker ou GitLab falham, este PDF explica causa e comando de correção — linguagem de quem já passou pelo erro.",
+    accessUrl: "/materiais/documentacao-tecnica-devsecops-task-manager.pdf",
+    downloadUrl: "/materiais/documentacao-tecnica-devsecops-task-manager.pdf",
+    downloadLabel: "Baixar documentação (PDF)",
+    tags: ["Bandit", "ZAP", "Prometheus", "troubleshooting"],
+    pathOrder: 36,
+  },
 ];
 
 export function getCoursesByCategory(category: CourseCategory | "todos") {
@@ -551,6 +736,18 @@ export function toMarkdownGuide(list: Course[] = courses): string {
           "",
         );
       });
+  });
+
+  lines.push("---", "", "## Materiais DevSecOps (PDFs)", "");
+  STUDY_MATERIALS.forEach((m) => {
+    lines.push(
+      `### ${m.title}`,
+      m.plainSummary,
+      `- Fonte: ${m.sourceLabel}`,
+      `- Download: ${m.downloadUrl}`,
+      ...m.whatYouLearn.map((w) => `- Aprende: ${w}`),
+      "",
+    );
   });
 
   lines.push(

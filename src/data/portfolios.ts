@@ -386,6 +386,128 @@ export const PORTFOLIO_TRAILS: PortfolioTrail[] = [
       "Avaliação 👍/👎 salva em CSV",
     ],
   },
+  {
+    id: "go",
+    stack: "Go",
+    title: "API HTTP simples em Go",
+    goal: "Mostrar Go com uma API fácil de ler, testar e containerizar — linguagem querida em cloud e DevOps.",
+    weeks: "1–2 semanas",
+    githubRepoName: "portfolio-go-api",
+    whyRecruitersCare:
+      "Go parece difícil, mas o código fica curto e claro. Uma API com Dockerfile já diferencia o perfil junior.",
+    milestones: [
+      {
+        title: "Hello API",
+        tasks: [
+          "Instale Go e rode 'A Tour of Go'",
+          "Crie um servidor com net/http ou chi/gin",
+          "Endpoints: GET /health e GET/POST /items",
+        ],
+        deliverable: "API responde no localhost",
+      },
+      {
+        title: "Organização",
+        tasks: [
+          "Separe handlers, modelos e main",
+          "go test em 2 funções",
+          "README em português fácil",
+        ],
+        deliverable: "go test ./... verde",
+      },
+      {
+        title: "Docker + GitHub",
+        tasks: [
+          "Dockerfile multi-stage simples",
+          "Push do repo público",
+          "Opcional: GitHub Action rodando testes",
+        ],
+        deliverable: "Imagem docker build ok + repo no perfil",
+      },
+    ],
+    readmeChecklist: [
+      "O que a API faz (1 parágrafo)",
+      "Como instalar Go e rodar",
+      "Como testar (curl de exemplo)",
+      "Como buildar o Docker",
+    ],
+    pushSteps: [
+      "git init && crie o repo portfolio-go-api",
+      "Commits pequenos: feat, test, docker",
+      "Não versionar binários",
+      "Fixe o repo no perfil",
+    ],
+    demoIdeas: [
+      "Middleware de log",
+      "JSON de erro padronizado",
+      "Endpoint /metrics básico",
+    ],
+  },
+  {
+    id: "devsecops",
+    stack: "DevOps / DevSecOps",
+    title: "Task Manager seguro (estudo de caso)",
+    goal: "Reproduzir o ciclo DevSecOps do estudo de caso: Flask → Docker → pipeline → Bandit/ZAP → Prometheus/Grafana.",
+    weeks: "2–4 semanas",
+    githubRepoName: "portfolio-task-manager-devsecops",
+    whyRecruitersCare:
+      "Poucos juniors mostram segurança no pipeline. Este projeto conta a história completa com evidências.",
+    milestones: [
+      {
+        title: "App e requisitos",
+        tasks: [
+          "Leia o enunciado Hackers do Bem (PDF do app)",
+          "Clone a base Flask Task Manager e rode local",
+          "Anote RF/RNF, casos de uso e ameaças no README",
+        ],
+        deliverable: "App local + seção de requisitos no README",
+      },
+      {
+        title: "Docker",
+        tasks: [
+          "Escreva Dockerfile e rode com docker ps",
+          "Use .dockerignore",
+          "Documente portas e volumes",
+        ],
+        deliverable: "Container estável da aplicação",
+      },
+      {
+        title: "CI/CD + segurança",
+        tasks: [
+          "Pipeline GitLab CI ou GitHub Actions",
+          "SAST (Bandit) + auditoria de deps (pip-audit)",
+          "DAST com OWASP ZAP Baseline (quando a app estiver no ar)",
+        ],
+        deliverable: "Pipeline verde com scans anexados",
+      },
+      {
+        title: "Monitoramento",
+        tasks: [
+          "Exponha /metrics (Prometheus)",
+          "Grafana com dashboard simples",
+          "Alerta de queda ou força bruta de login",
+        ],
+        deliverable: "Prints/evidências no /docs do repo",
+      },
+    ],
+    readmeChecklist: [
+      "Arquitetura em linguagem fácil (boxes: app, CI, scans, métricas)",
+      "Como rodar local e com Docker",
+      "O que cada job do pipeline faz",
+      "Link/download dos PDFs de estudo de caso",
+      "Problemas encontrados e como resolveu (estilo da documentação técnica)",
+    ],
+    pushSteps: [
+      "Repo público portfolio-task-manager-devsecops",
+      "Pastas: app/, ci/, monitoring/, docs/",
+      "Nunca commitar SECRET_KEY nem .env real",
+      "Anexe os PDFs em docs/ ou linke os materiais do site",
+    ],
+    demoIdeas: [
+      "Corrigir achados Bandit B104/B105",
+      "Regra PossibleBruteForceLogin",
+      "Docker Compose com app + Prometheus + Grafana",
+    ],
+  },
 ];
 
 export function toMarkdownPortfolios(

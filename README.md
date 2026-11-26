@@ -4,10 +4,11 @@ Catálogo curado de cursos para começar como **desenvolvedor junior** e **desen
 
 ## O que tem aqui
 
-- Rota sugerida (fundamentos → linguagem → SQL → fullstack → IA → portfólio GitHub)
-- Cursos com link de **acesso** e link de **download/material**, incluindo fullstack
-- Trilhas de portfólio por stack (JS/TS, Python, SQL, Java, fullstack, chatbots/IA)
-- Download do guia completo em Markdown ou JSON
+- Rota sugerida (fundamentos → linguagens/Go → fullstack → DevOps → DevSecOps → portfólio)
+- Cursos com acesso e download, incluindo **Go**, **DevOps** e **DevSecOps**
+- PDFs do estudo de caso Task Manager em `/public/materiais`
+- Trilhas de portfólio (JS/TS, Python, SQL, Java, Go, fullstack, DevSecOps, chatbots/IA)
+- Download do guia em Markdown ou JSON
 
 ## Como rodar
 
