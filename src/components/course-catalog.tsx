@@ -30,6 +30,7 @@ const FILTERS: { value: Filter; label: string }[] = [
   { value: "devops", label: "DevOps" },
   { value: "ia", label: "IA" },
   { value: "chatbots", label: "Chatbots" },
+  { value: "redteam", label: "Red Team" },
 ];
 
 function levelLabel(level: Course["level"]) {
@@ -49,7 +50,14 @@ export function CourseCatalog() {
       .filter((c) => (filter === "todos" ? true : c.category === filter))
       .filter((c) => {
         if (!q) return true;
-        const hay = [c.title, c.provider, c.why, c.language, ...c.tags]
+        const hay = [
+          c.title,
+          c.provider,
+          c.why,
+          c.language,
+          c.aiFocus ?? "",
+          ...c.tags,
+        ]
           .join(" ")
           .toLowerCase();
         return hay.includes(q);
@@ -68,7 +76,7 @@ export function CourseCatalog() {
             Catálogo curado
           </p>
           <h2 className="font-display text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
-            Cursos para junior + IA + chatbots
+            Cursos para junior, IA, chatbots e Red Team
           </h2>
           <p className="mt-2 text-slate-600">
             Cada item tem link de acesso e link de download/material. Ordem
@@ -165,6 +173,14 @@ export function CourseCatalog() {
                         ? "muito alta"
                         : "alta"}
                     </Badge>
+                    {course.updated && (
+                      <Badge
+                        variant="outline"
+                        className="border-rose-200 bg-rose-50 text-rose-800"
+                      >
+                        Atualizado: {course.updated}
+                      </Badge>
+                    )}
                   </div>
                   <h3 className="font-display text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
                     {course.title}
@@ -173,6 +189,14 @@ export function CourseCatalog() {
                     {course.provider} · {course.language} · {course.duration}
                   </p>
                   <p className="mt-3 max-w-3xl text-slate-700">{course.why}</p>
+                  {course.aiFocus && (
+                    <p className="mt-2 max-w-3xl text-sm text-slate-600">
+                      <span className="font-medium text-rose-700">
+                        IA no curso:
+                      </span>{" "}
+                      {course.aiFocus}
+                    </p>
+                  )}
                   <div className="mt-3 flex flex-wrap gap-2">
                     {course.tags.map((tag) => (
                       <span

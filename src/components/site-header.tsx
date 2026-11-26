@@ -17,6 +17,12 @@ export function SiteHeader() {
             Trilha
           </a>
           <a
+            href="#red-team"
+            className="hidden text-sm text-teal-50/85 transition hover:text-white sm:inline"
+          >
+            Red Team
+          </a>
+          <a
             href="#cursos"
             className="hidden text-sm text-teal-50/85 transition hover:text-white sm:inline"
           >
