@@ -1,5 +1,6 @@
 import { CourseCatalog } from "@/components/course-catalog";
 import { LearningPath } from "@/components/learning-path";
+import { PortfolioTrails } from "@/components/portfolio-trails";
 import { SiteHeader } from "@/components/site-header";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -33,12 +34,13 @@ export default function Home() {
             Trilha Junior
           </p>
           <h1 className="mt-5 max-w-2xl text-2xl font-medium leading-snug text-teal-50/95 sm:text-3xl md:text-4xl">
-            Os melhores cursos para entrar como dev junior — e construir chatbots
-            com IA.
+            Cursos junior, fullstack e IA — com trilhas de portfólio para o
+            GitHub.
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-teal-100/75 sm:text-lg">
-            Seleção focada em linguagens com alta empregabilidade, fundamentos
-            sólidos e uma rota prática até o seu primeiro chatbot de portfólio.
+            Linguagens de alta empregabilidade, rota fullstack e projetos
+            prontos para publicar no GitHub, além do caminho até chatbots com
+            IA.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -77,10 +79,11 @@ export default function Home() {
       <div className="relative bg-[linear-gradient(180deg,#f3faf8_0%,#eef6f4_40%,#f8fafc_100%)]">
         <LearningPath />
         <CourseCatalog />
+        <PortfolioTrails />
 
         <footer className="border-t border-slate-200/80 px-4 py-10 text-center text-sm text-slate-500 sm:px-6">
           <p>
-            Trilha Junior · curadoria para carreira junior e chatbots · materiais
+            Trilha Junior · cursos, fullstack e portfólios GitHub · materiais
             gratuitos quando disponíveis.
           </p>
           <p className="mt-2">

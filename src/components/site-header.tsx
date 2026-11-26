@@ -23,6 +23,12 @@ export function SiteHeader() {
             Cursos
           </a>
           <a
+            href="#portfolio"
+            className="hidden text-sm text-teal-50/85 transition hover:text-white sm:inline"
+          >
+            Portfólio
+          </a>
+          <a
             href="/api/download?format=md"
             className={cn(
               buttonVariants({ size: "sm" }),

@@ -1,6 +1,9 @@
+import { toMarkdownPortfolios } from "@/data/portfolios";
+
 export type CourseCategory =
   | "fundamentos"
   | "linguagens"
+  | "fullstack"
   | "ia"
   | "chatbots";
 
@@ -37,6 +40,11 @@ export const CATEGORY_META: Record<
     blurb:
       "JavaScript/TypeScript, Python, SQL e Java — as stacks mais pedidas em vagas junior.",
   },
+  fullstack: {
+    label: "Fullstack",
+    blurb:
+      "Front + back + banco + deploy: o perfil mais pedido em vagas junior generalistas.",
+  },
   ia: {
     label: "Inteligência Artificial",
     blurb:
@@ -67,13 +75,18 @@ export const LEARNING_PATH = [
   },
   {
     step: 4,
+    title: "Fullstack",
+    detail: "Una front, API e banco num app deployado.",
+  },
+  {
+    step: 5,
     title: "IA aplicada",
     detail: "Prompts, embeddings e um projeto com modelo pronto (API).",
   },
   {
-    step: 5,
-    title: "Chatbot de portfólio",
-    detail: "Bot com memória, tools e deploy — peça central do currículo.",
+    step: 6,
+    title: "Portfólio no GitHub",
+    detail: "Publique 1 projeto por stack e fixe no perfil.",
   },
 ];
 
@@ -410,6 +423,91 @@ export const courses: Course[] = [
     tags: ["Dialogflow", "GCP", "NLU"],
     pathOrder: 20,
   },
+  {
+    id: "fullstack-open",
+    title: "Full Stack Open",
+    provider: "University of Helsinki",
+    language: "Inglês",
+    category: "fullstack",
+    level: "intermediario",
+    employability: "muito-alta",
+    duration: "≈ 12–15 semanas (ritmo livre)",
+    why: "Referência gratuita de fullstack moderno: React, Node, REST, GraphQL, TypeScript e CI.",
+    accessUrl: "https://fullstackopen.com/en/",
+    downloadUrl:
+      "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/archive/refs/heads/master.zip",
+    downloadLabel: "Baixar materiais do curso (ZIP)",
+    tags: ["React", "Node", "MongoDB", "TypeScript", "CI"],
+    pathOrder: 21,
+  },
+  {
+    id: "odin-fullstack-js",
+    title: "The Odin Project — Full Stack JavaScript",
+    provider: "The Odin Project",
+    language: "Inglês",
+    category: "fullstack",
+    level: "iniciante",
+    employability: "muito-alta",
+    duration: "vários meses (projetos)",
+    why: "Trilha hands-on até Node/Express e bancos — excelente para portfólio GitHub.",
+    accessUrl: "https://www.theodinproject.com/paths/full-stack-javascript",
+    downloadUrl:
+      "https://github.com/TheOdinProject/curriculum/archive/refs/heads/main.zip",
+    downloadLabel: "Baixar currículo (ZIP)",
+    tags: ["JavaScript", "Node", "Express", "projetos"],
+    pathOrder: 22,
+  },
+  {
+    id: "fcc-backend",
+    title: "Back End Development and APIs",
+    provider: "freeCodeCamp",
+    language: "Inglês",
+    category: "fullstack",
+    level: "iniciante",
+    employability: "muito-alta",
+    duration: "≈ 300 horas (ritmo livre)",
+    why: "Fecha o lado servidor (Node, Express, Mongo) para completar o perfil fullstack junior.",
+    accessUrl:
+      "https://www.freecodecamp.org/learn/back-end-development-and-apis/",
+    downloadUrl:
+      "https://github.com/freeCodeCamp/freeCodeCamp/archive/refs/heads/main.zip",
+    downloadLabel: "Baixar conteúdo (GitHub ZIP)",
+    tags: ["Node", "Express", "APIs", "MongoDB"],
+    pathOrder: 23,
+  },
+  {
+    id: "nextjs-learn",
+    title: "Next.js Learn (App Router)",
+    provider: "Vercel",
+    language: "Inglês",
+    category: "fullstack",
+    level: "intermediario",
+    employability: "muito-alta",
+    duration: "1–2 semanas",
+    why: "Next.js é a stack fullstack mais pedida em startups; o curso oficial cobre UI, dados e deploy.",
+    accessUrl: "https://nextjs.org/learn",
+    downloadUrl: "https://github.com/vercel/next-learn/archive/refs/heads/main.zip",
+    downloadLabel: "Baixar next-learn (ZIP)",
+    tags: ["Next.js", "React", "App Router", "deploy"],
+    pathOrder: 24,
+  },
+  {
+    id: "mdn-web",
+    title: "MDN — Learn Web Development",
+    provider: "Mozilla MDN",
+    language: "Inglês / PT parcial",
+    category: "fullstack",
+    level: "iniciante",
+    employability: "alta",
+    duration: "contínuo",
+    why: "Base canônica de HTML/CSS/JS e client-server — consulta permanente no dia a dia fullstack.",
+    accessUrl: "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+    downloadUrl:
+      "https://github.com/mdn/content/archive/refs/heads/main.zip",
+    downloadLabel: "Baixar conteúdo MDN (ZIP)",
+    tags: ["HTML", "CSS", "JavaScript", "HTTP"],
+    pathOrder: 25,
+  },
 ];
 
 export function getCoursesByCategory(category: CourseCategory | "todos") {
@@ -426,7 +524,7 @@ export function toMarkdownGuide(list: Course[] = courses): string {
     "# Trilha Junior — Guia de Cursos",
     "",
     "Seleção curada para começar como desenvolvedor junior e desenvolvedor de chatbots,",
-    "com foco em linguagens de alta empregabilidade e IA.",
+    "com foco em linguagens de alta empregabilidade, fullstack e IA.",
     "",
     "## Ordem sugerida",
     ...LEARNING_PATH.map(
@@ -456,6 +554,9 @@ export function toMarkdownGuide(list: Course[] = courses): string {
   });
 
   lines.push(
+    "---",
+    "",
+    toMarkdownPortfolios(),
     "---",
     "Gerado por Trilha Junior. Preferência por cursos gratuitos ou com material baixável.",
     "",

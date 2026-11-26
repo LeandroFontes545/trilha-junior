@@ -4,8 +4,9 @@ Catálogo curado de cursos para começar como **desenvolvedor junior** e **desen
 
 ## O que tem aqui
 
-- Rota sugerida em 5 passos (fundamentos → linguagem → SQL → IA → chatbot)
-- Cursos com link de **acesso** e link de **download/material**
+- Rota sugerida (fundamentos → linguagem → SQL → fullstack → IA → portfólio GitHub)
+- Cursos com link de **acesso** e link de **download/material**, incluindo fullstack
+- Trilhas de portfólio por stack (JS/TS, Python, SQL, Java, fullstack, chatbots/IA)
 - Download do guia completo em Markdown ou JSON
 
 ## Como rodar

@@ -11,15 +11,16 @@ export function LearningPath() {
           Rota recomendada
         </p>
         <h2 className="font-display text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
-          Cinco passos até o primeiro chatbot no portfólio
+          Seis passos até o portfólio no GitHub
         </h2>
         <p className="mt-2 text-slate-600">
           Siga nesta ordem se você está começando do zero. Cada passo fecha um
-          gap típico de vagas junior.
+          gap típico de vagas junior — inclusive fullstack e publicação no
+          GitHub.
         </p>
       </div>
 
-      <ol className="grid gap-4 md:grid-cols-5">
+      <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {LEARNING_PATH.map((step, i) => (
           <li
             key={step.step}
