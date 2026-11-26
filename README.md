@@ -5,6 +5,7 @@ Catálogo curado de cursos para começar como **desenvolvedor junior** e **desen
 ## O que tem aqui
 
 - Rota sugerida em 5 passos (fundamentos → linguagem → SQL → IA → chatbot)
+- Trilha **Red Team com IA**: só cursos atualizados de 2025 em diante, todos com conteúdo de IA
 - Cursos com link de **acesso** e link de **download/material**
 - Download do guia completo em Markdown ou JSON
 

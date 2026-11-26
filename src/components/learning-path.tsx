@@ -1,26 +1,39 @@
 import { LEARNING_PATH } from "@/data/courses";
 
-export function LearningPath() {
+type Step = { step: number; title: string; detail: string };
+
+type LearningPathProps = {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  steps?: Step[];
+};
+
+export function LearningPath({
+  id = "trilha",
+  eyebrow = "Rota recomendada",
+  title = "Cinco passos até o primeiro chatbot no portfólio",
+  description = "Siga nesta ordem se você está começando do zero. Cada passo fecha um gap típico de vagas junior.",
+  steps = LEARNING_PATH,
+}: LearningPathProps) {
   return (
     <section
-      id="trilha"
+      id={id}
       className="relative mx-auto w-full max-w-6xl px-4 py-16 sm:px-6"
     >
       <div className="mb-10 max-w-2xl">
         <p className="mb-2 text-sm font-medium tracking-wide text-teal-700">
-          Rota recomendada
+          {eyebrow}
         </p>
         <h2 className="font-display text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
-          Cinco passos até o primeiro chatbot no portfólio
+          {title}
         </h2>
-        <p className="mt-2 text-slate-600">
-          Siga nesta ordem se você está começando do zero. Cada passo fecha um
-          gap típico de vagas junior.
-        </p>
+        <p className="mt-2 text-slate-600">{description}</p>
       </div>
 
       <ol className="grid gap-4 md:grid-cols-5">
-        {LEARNING_PATH.map((step, i) => (
+        {steps.map((step, i) => (
           <li
             key={step.step}
             className="path-step relative rounded-2xl border border-slate-200/70 bg-white/70 p-4 backdrop-blur-sm"

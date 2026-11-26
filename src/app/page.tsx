@@ -1,6 +1,7 @@
 import { CourseCatalog } from "@/components/course-catalog";
 import { LearningPath } from "@/components/learning-path";
 import { SiteHeader } from "@/components/site-header";
+import { RED_TEAM_PATH } from "@/data/courses";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Download, ListOrdered } from "lucide-react";
@@ -76,6 +77,13 @@ export default function Home() {
 
       <div className="relative bg-[linear-gradient(180deg,#f3faf8_0%,#eef6f4_40%,#f8fafc_100%)]">
         <LearningPath />
+        <LearningPath
+          id="red-team"
+          eyebrow="Trilha Red Team com IA"
+          title="Cinco passos até atacar sistemas de IA como profissional"
+          description="Todos os cursos são de 2025 em diante e incluem IA. Pratique apenas em labs, CTFs ou com autorização por escrito do dono do sistema."
+          steps={RED_TEAM_PATH}
+        />
         <CourseCatalog />
 
         <footer className="border-t border-slate-200/80 px-4 py-10 text-center text-sm text-slate-500 sm:px-6">
