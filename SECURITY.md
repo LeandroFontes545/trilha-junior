@@ -1,20 +1,23 @@
-# Segurança — Trilha Junior
+# Segurança e custo — Trilha Junior
 
-Este projeto é uma **landing page estática**.
+## Custo: R$ 0 / US$ 0
 
-## O que NÃO existe aqui
+- Código no **GitHub público** (plano free): sem cobrança
+- Site no **GitHub Pages** (grátis para repo público): sem cobrança de hosting
+- **Sem** chaves de API, **sem** banco, **sem** serviços pagos no app
+- **Não** use Cursor Apps se o plano for Hobby/Free — despublique lá para evitar vínculo com plano pago
 
-- Nenhuma chave de API, token ou segredo
-- Nenhum formulário que envie dados para um servidor próprio
-- Nenhuma autenticação, banco de dados ou backend próprio
-- Nenhum hosting na máquina ou rede doméstica do autor
+## Onde NÃO roda
 
-## Onde o site roda
+- Não é hospedado na sua máquina
+- Não é hospedado na sua rede doméstica
+- Não precisa deixar PC ligado
 
-- Código-fonte no GitHub (somente leitura pública do código)
-- Site publicado em hosting na nuvem (Cursor Apps), fora da rede pessoal do autor
-- Downloads do guia são gerados **no navegador do visitante** (Blob), sem API
+## Onde roda
+
+- Arquivos estáticos (HTML/CSS/JS) servidos pela infraestrutura do **GitHub**
+- URL esperada: `https://leandrofontes545.github.io/trilha-junior/`
 
 ## Superfície de ataque
 
-Visitantes só recebem HTML/CSS/JS estáticos e links externos para cursos públicos de terceiros. Não há endpoint no app para explorar, injetar ou extrair credenciais do autor.
+Landing page estática. Sem backend próprio, sem formulários para o seu servidor, sem secrets.

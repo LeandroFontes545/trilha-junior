@@ -1,16 +1,17 @@
 # Trilha Junior
 
-Landing page **estática** com cursos (Go, DevOps, DevSecOps, fullstack, IA, Red Team) e trilhas de portfólio para o GitHub.
+Landing page **estática** e **gratuita**: cursos (Go, DevOps, APIs REST/SOAP/Webhooks, IA, Red Team) e trilhas de portfólio.
 
-## Segurança
+## Custo e hosting
 
-- Sem chaves de API, tokens ou backend próprio
-- Sem formulários que enviem dados a um servidor deste projeto
-- Downloads do guia são gerados no navegador (Blob)
-- O site público roda em hosting na nuvem — **não** na máquina nem na rede doméstica do autor
-- Ver [SECURITY.md](./SECURITY.md)
+- **US$ 0 / R$ 0** de hosting no GitHub Pages (repo público)
+- **Não** roda na sua máquina nem na sua rede doméstica
+- Sem API keys e sem backend próprio
+- Se o plano Cursor for **Hobby**, **despublique** o app em `*.apps.grok.bot` nas Publish Settings — Apps não é do plano free
 
-## Como rodar localmente (só para desenvolvimento)
+Site gratuito: **https://leandrofontes545.github.io/trilha-junior/**
+
+## Desenvolvimento local (opcional)
 
 ```bash
 npm install
@@ -18,13 +19,8 @@ npm run build
 npm start
 ```
 
-`npm start` serve a pasta estática `out/`.
-
-## Deploy
-
-- **Produção:** Cursor Apps (nuvem) — fora da sua rede pessoal
-- **Opcional:** GitHub Pages via `.github/workflows/pages.yml` (ative Pages no repositório)
+Só para testar no seu PC. Produção = GitHub Pages.
 
 ## Stack
 
-Next.js (static export), TypeScript, Tailwind CSS, shadcn/ui primitives.
+Next.js (static export) · TypeScript · Tailwind · shadcn/ui
